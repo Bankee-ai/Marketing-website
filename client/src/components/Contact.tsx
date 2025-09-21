@@ -64,27 +64,27 @@ export default function Contact() {
   const contactInfo = [
     {
       icon: Mail,
-      title: "Email",
-      content: "partnerships@bankee.ai",
-      description: "Enterprise inquiries"
+      title: "General Inquiries",
+      content: "hello@bankee.ai",
+      description: "Questions and information"
     },
     {
       icon: Phone,
-      title: "Phone",
-      content: "+1 (555) 123-4567",
-      description: "Business development"
+      title: "Partnerships",
+      content: "partners@bankee.ai", 
+      description: "Business partnerships"
     },
     {
       icon: MapPin,
-      title: "Office",
-      content: "San Francisco, CA",
-      description: "Technology hub"
+      title: "Support",
+      content: "help@bankee.ao",
+      description: "Technical assistance"
     },
     {
       icon: Clock,
-      title: "Support",
-      content: "24/7 Available",
-      description: "Global coverage"
+      title: "Enterprise",
+      content: "info@bankee.ai",
+      description: "Enterprise solutions"
     }
   ];
 
@@ -229,7 +229,7 @@ export default function Contact() {
                   
                   {submitStatus === 'error' && (
                     <div className="p-4 bg-red-50 border border-red-200 rounded-lg text-red-800 text-sm">
-                      Sorry, there was an error sending your message. Please try again or contact us directly at jonathan@bankee.ai
+                      Sorry, there was an error sending your message. Please try again or contact us directly at hello@bankee.ai
                     </div>
                   )}
 

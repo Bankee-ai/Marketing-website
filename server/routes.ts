@@ -51,10 +51,27 @@ export async function registerRoutes(app: Express): Promise<Server> {
         }
       });
 
+      // Route to appropriate email based on inquiry type
+      let destinationEmail = 'info@bankee.ai'; // default
+      switch (validatedData.inquiryType.toLowerCase()) {
+        case 'partnership':
+          destinationEmail = 'partners@bankee.ai';
+          break;
+        case 'technical integration':
+        case 'technical support':
+          destinationEmail = 'help@bankee.ao';
+          break;
+        case 'enterprise solutions':
+          destinationEmail = 'info@bankee.ai';
+          break;
+        default:
+          destinationEmail = 'hello@bankee.ai';
+      }
+
       // Email content
       const mailOptions = {
         from: process.env.EMAIL_USER,
-        to: 'jonathan@bankee.ai',
+        to: destinationEmail,
         subject: `Bankee.ai Contact Form: ${validatedData.inquiryType}`,
         html: `
           <h2>New Contact Form Submission</h2>
@@ -78,7 +95,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       console.error('Contact form error:', error);
       res.status(400).json({ 
         success: false, 
-        message: "Thank you for your message! Please contact us directly at jonathan@bankee.ai for immediate assistance." 
+        message: "Thank you for your message! Please contact us directly at hello@bankee.ai for immediate assistance." 
       });
     }
   });
