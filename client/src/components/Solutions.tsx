@@ -7,29 +7,29 @@ export default function Solutions() {
   const solutions = [
     {
       icon: Smartphone,
-      title: "Wearable Integration",
-      description: "Seamless payment integration for smartwatches, fitness trackers, and IoT wearables",
-      features: ["NFC Technology", "Biometric Auth", "Real-time Processing"],
+      title: "Agentic Payment Solutions",
+      description: "Autonomous AI-driven payment systems with open banking integration for wearable devices",
+      features: ["Open Banking APIs", "Agentic AI", "EU Compliance"],
       image: wearableDevicesImage
     },
     {
       icon: Brain,
-      title: "AI-Powered Analytics",
-      description: "Advanced machine learning algorithms for fraud detection and user behavior analysis",
-      features: ["Fraud Detection", "Predictive Analytics", "User Insights"],
+      title: "European Payment Infrastructure",
+      description: "Sovereign European payment solutions ensuring data privacy and regulatory compliance",
+      features: ["GDPR Compliant", "European Data Centers", "PSD2 Integration"],
     },
     {
       icon: Shield,
-      title: "Enterprise Security",
-      description: "Bank-grade security protocols designed for enterprise-scale wearable deployments",
-      features: ["End-to-End Encryption", "Compliance Ready", "Risk Management"],
+      title: "Open Banking Integration",
+      description: "Seamless integration with European banking systems through standardized APIs",
+      features: ["PSD2 APIs", "Bank-Grade Security", "Real-time Settlements"],
     }
   ];
 
   const additionalFeatures = [
-    { icon: Zap, title: "Lightning Fast", description: "Sub-second transaction processing" },
-    { icon: Globe, title: "Global Scale", description: "Multi-currency, multi-region support" },
-    { icon: Users, title: "Enterprise Ready", description: "Built for enterprise deployment" }
+    { icon: Zap, title: "Lightning Fast", description: "Sub-second open banking transactions" },
+    { icon: Globe, title: "European Focus", description: "Sovereign EU payment infrastructure" },
+    { icon: Users, title: "Agentic AI", description: "Autonomous payment intelligence" }
   ];
 
   return (
@@ -41,8 +41,8 @@ export default function Solutions() {
             Comprehensive Payment Solutions
           </h2>
           <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
-            From wearable integration to AI-powered analytics, we provide the complete technology stack
-            for next-generation payment experiences.
+            From Agentic payment solutions to sovereign European infrastructure, we provide the complete 
+            technology stack for next-generation wearable payment experiences with open banking integration.
           </p>
         </div>
 

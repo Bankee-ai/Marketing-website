@@ -8,9 +8,9 @@ export default function Technology() {
   const technologies = [
     {
       icon: Cpu,
-      title: "Agentic AI",
-      description: "Autonomous AI agents that learn and adapt to payment patterns in real-time",
-      capabilities: ["Autonomous Decision Making", "Pattern Recognition", "Adaptive Learning"]
+      title: "Agentic Payment Solutions",
+      description: "Autonomous AI agents that independently manage payment workflows with open banking integration",
+      capabilities: ["Autonomous Transaction Management", "Open Banking Orchestration", "Self-Learning Payment Optimization"]
     },
     {
       icon: Network,
@@ -20,9 +20,9 @@ export default function Technology() {
     },
     {
       icon: Lock,
-      title: "Secure Protocols",
-      description: "Advanced encryption and security measures for wearable payment transactions",
-      capabilities: ["Zero-Trust Architecture", "Multi-layer Encryption", "Secure Enclaves"]
+      title: "European Sovereign Security",
+      description: "EU-compliant security protocols ensuring data sovereignty and regulatory compliance",
+      capabilities: ["GDPR Compliance", "European Data Residency", "PSD2 Security Standards"]
     },
     {
       icon: TrendingUp,
@@ -33,10 +33,10 @@ export default function Technology() {
   ];
 
   const techSpecs = [
-    { icon: Code, label: "APIs", value: "REST & GraphQL" },
+    { icon: Code, label: "APIs", value: "Open Banking & PSD2" },
     { icon: Database, label: "Processing", value: "<100ms latency" },
-    { icon: Lock, label: "Security", value: "ISO 27001 Certified" },
-    { icon: TrendingUp, label: "Accuracy", value: "99.8% fraud detection" }
+    { icon: Lock, label: "Compliance", value: "GDPR & PSD2 Ready" },
+    { icon: TrendingUp, label: "Coverage", value: "EU Sovereign Infrastructure" }
   ];
 
   return (
@@ -51,9 +51,9 @@ export default function Technology() {
                 Powered by Advanced AI & Machine Learning
               </h2>
               <p className="text-lg text-muted-foreground">
-                Our proprietary AI technology stack combines neural networks, agentic AI, and 
-                predictive analytics to deliver unparalleled payment security and performance 
-                for wearable devices.
+                Our proprietary technology stack combines Agentic payment solutions, open banking APIs, 
+                and sovereign European infrastructure to deliver secure, autonomous payment experiences 
+                for wearable devices while ensuring complete data sovereignty.
               </p>
             </div>
 
