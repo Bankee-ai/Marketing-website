@@ -14,9 +14,9 @@ export default function Technology() {
     },
     {
       icon: Network,
-      title: "Neural Networks",
-      description: "Deep learning models optimized for payment processing and fraud detection",
-      capabilities: ["Real-time Processing", "Anomaly Detection", "Behavioral Analysis"]
+      title: "Edge-Distributed Intelligence",
+      description: "Open source AI systems operating at the network edge for maximum sovereignty and performance",
+      capabilities: ["Edge Computing", "Distributed Processing", "Open Source Architecture"]
     },
     {
       icon: Lock,
@@ -26,17 +26,17 @@ export default function Technology() {
     },
     {
       icon: TrendingUp,
-      title: "Predictive Analytics",
-      description: "Machine learning models that predict and prevent fraudulent activities",
-      capabilities: ["Risk Scoring", "Fraud Prevention", "User Profiling"]
+      title: "Privately-Hosted AI",
+      description: "Sovereign AI infrastructure ensuring complete control over data and decision-making processes",
+      capabilities: ["Private Deployment", "Sovereign Control", "Open Source Innovation"]
     }
   ];
 
   const techSpecs = [
-    { icon: Code, label: "APIs", value: "Open Banking & PSD2" },
-    { icon: Database, label: "Processing", value: "<100ms latency" },
-    { icon: Lock, label: "Compliance", value: "GDPR & PSD2 Ready" },
-    { icon: TrendingUp, label: "Coverage", value: "EU Sovereign Infrastructure" }
+    { icon: Code, label: "Architecture", value: "Open Source & Edge" },
+    { icon: Database, label: "Deployment", value: "Privately Hosted" },
+    { icon: Lock, label: "Control", value: "Sovereign AI" },
+    { icon: TrendingUp, label: "Vision", value: "Technology Revolution" }
   ];
 
   return (
@@ -48,12 +48,13 @@ export default function Technology() {
             <div className="space-y-4">
               <Badge variant="secondary" data-testid="badge-technology">Technology</Badge>
               <h2 className="text-3xl sm:text-4xl font-bold text-foreground">
-                Powered by Advanced AI & Machine Learning
+                The Future is Sovereign, Distributed & Open Source
               </h2>
               <p className="text-lg text-muted-foreground">
-                Our proprietary technology stack combines Agentic payment solutions, open banking APIs, 
-                and sovereign European infrastructure to deliver secure, autonomous payment experiences 
-                for wearable devices while ensuring complete data sovereignty.
+                We believe the future of AI is privately hosted, sovereign, and largely open source. 
+                Our technology combines distributed systems operating at the edge with autonomous payment 
+                intelligence - pioneering a new revolution in how financial technology operates at the 
+                intersection of privacy, sovereignty, and innovation.
               </p>
             </div>
 

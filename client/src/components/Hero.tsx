@@ -14,8 +14,9 @@ export default function Hero() {
               <span className="text-primary">Wearable Technology</span>
             </h1>
             <p className="text-lg sm:text-xl text-muted-foreground max-w-2xl">
-              Revolutionizing the payments ecosystem with cutting-edge Agentic payment solutions, 
-              open banking integration, and sovereign European payment infrastructure for wearable devices.
+              Revolutionizing the payments ecosystem with sovereign, privately-hosted AI and open source 
+              distributed systems. We're building the future of autonomous payment intelligence that operates 
+              at the edge of the network - this is just the start of a new technological revolution.
             </p>
           </div>
 
