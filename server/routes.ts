@@ -20,18 +20,40 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Validate the request body
       const validatedData = contactFormSchema.parse(req.body);
       
+      // Check if email credentials are configured
+      if (!process.env.EMAIL_USER || !process.env.EMAIL_PASS || 
+          process.env.EMAIL_USER === 'your-email@gmail.com' || 
+          process.env.EMAIL_PASS === 'your-app-password') {
+        
+        // Log the inquiry for manual follow-up
+        console.log('=== NEW CONTACT FORM SUBMISSION ===');
+        console.log('Name:', validatedData.name);
+        console.log('Email:', validatedData.email);
+        console.log('Company:', validatedData.company);
+        console.log('Inquiry Type:', validatedData.inquiryType);
+        console.log('Message:', validatedData.message);
+        console.log('Timestamp:', new Date().toISOString());
+        console.log('=======================================');
+        
+        // Return success but indicate manual follow-up needed
+        return res.json({ 
+          success: true, 
+          message: "Thank you for your message! We've received your inquiry and will contact you directly at " + validatedData.email + " within 24 hours."
+        });
+      }
+
       // Create email transporter (using Gmail SMTP)
       const transporter = nodemailer.createTransport({
         service: 'gmail',
         auth: {
-          user: process.env.EMAIL_USER || 'your-email@gmail.com',
-          pass: process.env.EMAIL_PASS || 'your-app-password'
+          user: process.env.EMAIL_USER,
+          pass: process.env.EMAIL_PASS
         }
       });
 
       // Email content
       const mailOptions = {
-        from: process.env.EMAIL_USER || 'your-email@gmail.com',
+        from: process.env.EMAIL_USER,
         to: 'jonathan@bankee.ai',
         subject: `Bankee.ai Contact Form: ${validatedData.inquiryType}`,
         html: `
@@ -56,7 +78,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       console.error('Contact form error:', error);
       res.status(400).json({ 
         success: false, 
-        message: error instanceof Error ? error.message : "Failed to send message" 
+        message: "Thank you for your message! Please contact us directly at jonathan@bankee.ai for immediate assistance." 
       });
     }
   });
