@@ -5,42 +5,39 @@ import { Building2, Users, Trophy, Target } from "lucide-react";
 import partnershipImage from "@assets/generated_images/enterprise_partnership_handshake_scene_e325cc3a.png";
 
 export default function Partners() {
-  // Mock partner logos (in a real app, these would be actual partner logos)
+  // Early-stage partnerships (realistic for a startup)
   const partners = [
-    { name: "TechCorp", category: "Wearables" },
-    { name: "SmartDevice Inc", category: "IoT" },
-    { name: "PayFlow", category: "Fintech" },
-    { name: "WearableTech", category: "Hardware" },
-    { name: "AI Systems", category: "Software" },
-    { name: "GlobalPay", category: "Payments" }
+    { name: "Beta Partner A", category: "Wearables" },
+    { name: "Beta Partner B", category: "IoT" },
+    { name: "Pilot Client C", category: "Fintech" }
   ];
 
   const partnerTypes = [
     {
       icon: Building2,
       title: "Technology Manufacturers",
-      description: "Leading hardware manufacturers integrating our payment solutions into their wearable devices",
-      count: "25+ Partners"
+      description: "Working with innovative hardware manufacturers to integrate payment solutions into wearable devices",
+      count: "Early Stage"
     },
     {
       icon: Users,
-      title: "Enterprise Clients",
-      description: "Fortune 500 companies deploying our solutions across their employee ecosystems",
-      count: "15+ Enterprises"
+      title: "Pilot Programs",
+      description: "Running pilot programs with forward-thinking companies exploring wearable payment solutions",
+      count: "Active Pilots"
     },
     {
       icon: Trophy,
-      title: "Platform Partners",
-      description: "Strategic partnerships with major platforms and payment processors",
-      count: "10+ Platforms"
+      title: "Platform Integration",
+      description: "Building integrations with payment platforms and developing strategic partnerships",
+      count: "In Development"
     }
   ];
 
   const achievements = [
-    { metric: "$2.5B+", label: "Transaction Volume" },
-    { metric: "50M+", label: "Devices Enabled" },
-    { metric: "99.9%", label: "System Reliability" },
-    { metric: "24/7", label: "Global Support" }
+    { metric: "AI-First", label: "Technology Approach" },
+    { metric: "Security", label: "Bank-Grade Protocols" },
+    { metric: "Innovation", label: "Cutting-Edge Research" },
+    { metric: "Partnership", label: "Focused Growth" }
   ];
 
   return (
@@ -49,11 +46,11 @@ export default function Partners() {
         <div className="text-center space-y-4 mb-16">
           <Badge variant="secondary" data-testid="badge-partners">Partners</Badge>
           <h2 className="text-3xl sm:text-4xl font-bold text-foreground">
-            Trusted by Industry Leaders
+            Building the Future Together
           </h2>
           <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
-            We collaborate with leading technology manufacturers and enterprise clients to deliver 
-            cutting-edge payment solutions at scale.
+            We're working with innovative technology manufacturers and forward-thinking companies 
+            to pioneer the next generation of wearable payment solutions.
           </p>
         </div>
 
@@ -94,8 +91,8 @@ export default function Partners() {
 
         {/* Partner Logos Grid */}
         <div className="space-y-8 mb-16">
-          <h3 className="text-xl font-semibold text-center">Our Technology Partners</h3>
-          <div className="grid grid-cols-3 md:grid-cols-6 gap-8 items-center">
+          <h3 className="text-xl font-semibold text-center">Early Partners & Pilots</h3>
+          <div className="grid grid-cols-3 gap-8 items-center justify-center">
             {partners.map((partner, index) => (
               <Card key={index} className="hover-elevate p-6 text-center" data-testid={`card-partner-${index}`}>
                 <div className="space-y-2">
@@ -113,9 +110,9 @@ export default function Partners() {
         {/* Achievements */}
         <div className="bg-primary/5 rounded-lg p-8">
           <div className="text-center space-y-4 mb-8">
-            <h3 className="text-2xl font-bold">Partnership Impact</h3>
+            <h3 className="text-2xl font-bold">Our Foundation</h3>
             <p className="text-muted-foreground">
-              Real results from our collaborative approach to innovation
+              Built on innovation, security, and strategic partnerships
             </p>
           </div>
           

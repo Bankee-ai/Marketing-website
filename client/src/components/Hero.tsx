@@ -44,16 +44,16 @@ export default function Hero() {
           {/* Stats */}
           <div className="grid grid-cols-3 gap-8 pt-8 border-t">
             <div className="text-center sm:text-left">
-              <div className="text-2xl font-bold text-primary" data-testid="stat-partners">50+</div>
-              <div className="text-sm text-muted-foreground">Tech Partners</div>
+              <div className="text-2xl font-bold text-primary" data-testid="stat-partners">5+</div>
+              <div className="text-sm text-muted-foreground">Early Partners</div>
             </div>
             <div className="text-center sm:text-left">
-              <div className="text-2xl font-bold text-primary" data-testid="stat-transactions">10M+</div>
-              <div className="text-sm text-muted-foreground">Transactions</div>
+              <div className="text-2xl font-bold text-primary" data-testid="stat-pilots">3</div>
+              <div className="text-sm text-muted-foreground">Pilot Programs</div>
             </div>
             <div className="text-center sm:text-left">
-              <div className="text-2xl font-bold text-primary" data-testid="stat-uptime">99.9%</div>
-              <div className="text-sm text-muted-foreground">Uptime</div>
+              <div className="text-2xl font-bold text-primary" data-testid="stat-focus">100%</div>
+              <div className="text-sm text-muted-foreground">AI-Focused</div>
             </div>
           </div>
         </div>
