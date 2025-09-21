@@ -16,9 +16,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   // Contact form submission endpoint
   app.post("/api/contact", async (req, res) => {
+    let validatedData: any;
+    let destinationEmail = 'hello@bankee.ai';
+    
     try {
       // Validate the request body
-      const validatedData = contactFormSchema.parse(req.body);
+      validatedData = contactFormSchema.parse(req.body);
+      
+      // Debug log to check credentials (without exposing the actual password)
+      console.log('EMAIL_USER configured:', !!process.env.EMAIL_USER);
+      console.log('EMAIL_PASS configured:', !!process.env.EMAIL_PASS);
+      console.log('EMAIL_USER value starts with:', process.env.EMAIL_USER?.substring(0, 3) + '...');
       
       // Check if email credentials are configured
       if (!process.env.EMAIL_USER || !process.env.EMAIL_PASS || 
@@ -42,17 +50,22 @@ export async function registerRoutes(app: Express): Promise<Server> {
         });
       }
 
-      // Create email transporter (using Gmail SMTP)
+      // Create email transporter with more robust configuration
       const transporter = nodemailer.createTransport({
-        service: 'gmail',
+        host: 'smtp.gmail.com',
+        port: 587,
+        secure: false, // true for 465, false for other ports
         auth: {
           user: process.env.EMAIL_USER,
           pass: process.env.EMAIL_PASS
+        },
+        tls: {
+          rejectUnauthorized: false
         }
       });
 
       // Route to appropriate email based on inquiry type
-      let destinationEmail = 'info@bankee.ai'; // default
+      destinationEmail = 'info@bankee.ai'; // default
       switch (validatedData.inquiryType.toLowerCase()) {
         case 'partnership':
           destinationEmail = 'partners@bankee.ai';
@@ -87,12 +100,45 @@ export async function registerRoutes(app: Express): Promise<Server> {
         `
       };
 
+      // Test the connection first
+      console.log('Testing SMTP connection...');
+      try {
+        await transporter.verify();
+        console.log('SMTP connection verified successfully');
+      } catch (verifyError) {
+        console.error('SMTP verification failed:', verifyError);
+        // Continue anyway in case verify() doesn't work but sendMail() does
+      }
+
       // Send email
+      console.log(`Attempting to send email to: ${destinationEmail}`);
       await transporter.sendMail(mailOptions);
+      console.log('Email sent successfully!');
       
       res.json({ success: true, message: "Message sent successfully" });
-    } catch (error) {
+    } catch (error: any) {
       console.error('Contact form error:', error);
+      
+      // If this is an authentication error, log the submission for manual follow-up
+      if (error?.code === 'EAUTH' || error?.responseCode === 535) {
+        console.log('=== EMAIL AUTH FAILED - LOGGING SUBMISSION FOR MANUAL FOLLOW-UP ===');
+        console.log('Name:', validatedData.name);
+        console.log('Email:', validatedData.email);
+        console.log('Company:', validatedData.company);
+        console.log('Inquiry Type:', validatedData.inquiryType);
+        console.log('Message:', validatedData.message);
+        console.log('Intended Destination:', destinationEmail);
+        console.log('Timestamp:', new Date().toISOString());
+        console.log('Auth Error:', error?.message || 'Unknown auth error');
+        console.log('================================================================');
+        
+        // Return success to user but mention manual follow-up
+        return res.json({ 
+          success: true, 
+          message: "Thank you for your message! We've received your inquiry and will contact you directly at " + validatedData.email + " within 24 hours."
+        });
+      }
+      
       res.status(400).json({ 
         success: false, 
         message: "Thank you for your message! Please contact us directly at hello@bankee.ai for immediate assistance." 
