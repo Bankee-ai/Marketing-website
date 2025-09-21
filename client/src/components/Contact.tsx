@@ -77,7 +77,7 @@ export default function Contact() {
     {
       icon: MapPin,
       title: "Support",
-      content: "help@bankee.ao",
+      content: "help@bankee.ai",
       description: "Technical assistance"
     },
     {

@@ -59,7 +59,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           break;
         case 'technical integration':
         case 'technical support':
-          destinationEmail = 'help@bankee.ao';
+          destinationEmail = 'help@bankee.ai';
           break;
         case 'enterprise solutions':
           destinationEmail = 'info@bankee.ai';
