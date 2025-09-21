@@ -1,0 +1,77 @@
+import { Button } from "@/components/ui/button";
+import { ArrowRight, Play } from "lucide-react";
+import heroImage from "@assets/generated_images/smartwatch_contactless_payment_scene_4f1444ca.png";
+
+export default function Hero() {
+  return (
+    <section className="relative min-h-screen flex items-center bg-gradient-to-br from-primary/5 to-accent/10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-center">
+        {/* Content */}
+        <div className="space-y-8">
+          <div className="space-y-4">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-foreground leading-tight">
+              AI-Powered Payments for{" "}
+              <span className="text-primary">Wearable Technology</span>
+            </h1>
+            <p className="text-lg sm:text-xl text-muted-foreground max-w-2xl">
+              Revolutionizing the payments ecosystem with cutting-edge AI and Agentic AI technologies.
+              Partner with us to integrate seamless payment solutions into wearable devices.
+            </p>
+          </div>
+
+          <div className="flex flex-col sm:flex-row gap-4">
+            <Button 
+              size="lg" 
+              className="flex items-center gap-2"
+              data-testid="button-hero-get-started"
+              onClick={() => console.log('Get Started clicked')}
+            >
+              Get Started
+              <ArrowRight className="h-4 w-4" />
+            </Button>
+            <Button 
+              variant="outline" 
+              size="lg" 
+              className="flex items-center gap-2"
+              data-testid="button-hero-watch-demo"
+              onClick={() => console.log('Watch Demo clicked')}
+            >
+              <Play className="h-4 w-4" />
+              Watch Demo
+            </Button>
+          </div>
+
+          {/* Stats */}
+          <div className="grid grid-cols-3 gap-8 pt-8 border-t">
+            <div className="text-center sm:text-left">
+              <div className="text-2xl font-bold text-primary" data-testid="stat-partners">50+</div>
+              <div className="text-sm text-muted-foreground">Tech Partners</div>
+            </div>
+            <div className="text-center sm:text-left">
+              <div className="text-2xl font-bold text-primary" data-testid="stat-transactions">10M+</div>
+              <div className="text-sm text-muted-foreground">Transactions</div>
+            </div>
+            <div className="text-center sm:text-left">
+              <div className="text-2xl font-bold text-primary" data-testid="stat-uptime">99.9%</div>
+              <div className="text-sm text-muted-foreground">Uptime</div>
+            </div>
+          </div>
+        </div>
+
+        {/* Hero Image */}
+        <div className="relative">
+          <div className="relative z-10">
+            <img
+              src={heroImage}
+              alt="Smartwatch making contactless payment"
+              className="w-full h-auto rounded-lg shadow-xl"
+              data-testid="img-hero"
+            />
+          </div>
+          {/* Background decoration */}
+          <div className="absolute inset-0 bg-gradient-to-tr from-primary/20 to-transparent rounded-lg transform rotate-3 -z-10"></div>
+        </div>
+      </div>
+    </section>
+  );
+}
